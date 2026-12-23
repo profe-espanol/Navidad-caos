@@ -1,0 +1,21 @@
+name: Carica gioco
+on:
+  push:
+    paths: ['.github/workflows/carica.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  carica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -L -o index.html "https://drive.usercontent.google.com/download?id=1ybtZNXSNTl9Gozvdd-6sSf069wAMdAhB&export=download&confirm=t"
+          test "$(sha256sum index.html | cut -c1-64)" = "a5c72cac7b0fe637578dcff0fb7ffe9f956562914a6d5c083362a898ff440d92"
+          touch .nojekyll
+          git config user.name "profe-espanol"
+          git config user.email "profe-espanol@users.noreply.github.com"
+          git add index.html .nojekyll
+          git commit -m "Gioco di Natale"
+          git push
